@@ -13,6 +13,17 @@ internal static partial class UnmanagedMethods
     [return: MarshalAs(UnmanagedType.Bool)]
     public static partial bool GetWindowRect(IntPtr hwnd, out RECT lpRect);
 
+    [LibraryImport("user32.dll", EntryPoint = "GetWindowLongPtrW", SetLastError = true)]
+    public static partial IntPtr GetWindowLongPtr(IntPtr hwnd, int index);
+
+    [LibraryImport("user32.dll", EntryPoint = "GetLayeredWindowAttributes", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static partial bool GetLayeredWindowAttributes(
+        IntPtr hwnd,
+        out uint colorKey,
+        out byte alpha,
+        out uint flags);
+
     [LibraryImport("user32.dll")]
     public static partial int GetSystemMetrics(int nIndex);
 
@@ -64,4 +75,8 @@ internal static partial class UnmanagedMethods
         int ActivateProfile(uint dwProfileType, ushort langid, ref Guid clsid, ref Guid guidProfile, IntPtr hkl,
             uint dwFlags);
     }
+
+    public const int GWL_EXSTYLE = -20;
+    public const long WS_EX_LAYERED = 0x00080000;
+    public const uint LWA_ALPHA = 0x00000002;
 }
