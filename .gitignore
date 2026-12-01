@@ -230,3 +230,6 @@ src/Browser/Avalonia.Browser/staticwebassets
 BenchmarkDotNet.Artifacts.*
 .tokensave
 /CLAUDE.md
+
+# Repository-local .NET SDK installs
+/.dotnet/
