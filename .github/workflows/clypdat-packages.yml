@@ -20,6 +20,10 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
       - name: Restore targeted package graph
         shell: pwsh
         run: dotnet restore build/ClypDat.Win32Packages.proj -p:AvsSkipBuildingLegacyTargetFrameworks=True
